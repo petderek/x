@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.chatbot.grpc";
+option java_outer_classname = "ChatbotProto";
+
+package chatbot;
+
+service ChatbotService {
+  rpc SendMessage (ChatRequest) returns (ChatResponse);
+  rpc StreamMessages (ChatRequest) returns (stream ChatResponse);
+}
+
+message ChatRequest {
+  string user_id = 1;
+  string message = 2;
+  int64 timestamp = 3;
+}
+
+message ChatResponse {
+  string bot_id = 1;
+  string message = 2;
+  int64 timestamp = 3;
+  string status = 4;
+}
